@@ -101,12 +101,13 @@ public class PersonenHandler implements HttpHandler {
 
     private String neuFormular() {
         return "<h2>Neue Person anlegen</h2>"
+                + "<div class=\"formular\">"
                 + "<form method=\"post\" action=\"/personen\">"
                 + "<label>Nachname<input name=\"nachname\" required></label>"
                 + "<label>Vorname<input name=\"vorname\" required></label>"
                 + "<label>Kürzel<input name=\"kuerzel\"></label>"
                 + "<button type=\"submit\">Anlegen</button>"
-                + "</form>";
+                + "</form></div>";
     }
 
     private void neueAnlegen(HttpExchange austausch) throws IOException, SQLException {

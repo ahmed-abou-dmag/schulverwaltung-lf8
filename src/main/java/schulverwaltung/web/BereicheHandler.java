@@ -45,9 +45,9 @@ public class BereicheHandler implements HttpHandler {
                     .append("\">Details</a></td></tr>");
         }
         inhalt.append("</table>");
-        inhalt.append("<h2>Neuen Bereich anlegen</h2><form method=\"post\" action=\"/bereiche\">"
+        inhalt.append("<h2>Neuen Bereich anlegen</h2><div class=\"formular\"><form method=\"post\" action=\"/bereiche\">"
                 + "<label>Bezeichnung<input name=\"bezeichnung\" required></label>"
-                + "<button type=\"submit\">Anlegen</button></form>");
+                + "<button type=\"submit\">Anlegen</button></form></div>");
         Antwortschreiber.sende(austausch, Seitenlayout.rahmen("Bereiche", inhalt.toString()));
     }
 

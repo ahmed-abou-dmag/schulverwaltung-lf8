@@ -99,7 +99,7 @@ public class TaetigkeitenHandler implements HttpHandler {
     }
 
     private String neuFormular(List<Taetigkeitstyp> typen) {
-        StringBuilder html = new StringBuilder("<h2>Neue Tätigkeit anlegen</h2>");
+        StringBuilder html = new StringBuilder("<h2>Neue Tätigkeit anlegen</h2><div class=\"formular\">");
         html.append("<form method=\"post\" action=\"/taetigkeiten\">");
         html.append("<label>Bezeichnung<input name=\"bezeichnung\" required></label>");
         html.append("<label>Beschreibung<textarea name=\"beschreibung\"></textarea></label>");
@@ -115,7 +115,7 @@ public class TaetigkeitenHandler implements HttpHandler {
                     .append("</option>");
         }
         html.append("</select></label>");
-        html.append("<button type=\"submit\">Anlegen</button></form>");
+        html.append("<button type=\"submit\">Anlegen</button></form></div>");
         return html.toString();
     }
 

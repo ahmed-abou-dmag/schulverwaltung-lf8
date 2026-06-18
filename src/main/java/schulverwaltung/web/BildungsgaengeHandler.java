@@ -96,7 +96,7 @@ public class BildungsgaengeHandler implements HttpHandler {
     }
 
     private String neuFormular(List<Bereich> bereiche) {
-        StringBuilder html = new StringBuilder("<h2>Neuen Bildungsgang anlegen</h2>");
+        StringBuilder html = new StringBuilder("<h2>Neuen Bildungsgang anlegen</h2><div class=\"formular\">");
         html.append("<form method=\"post\" action=\"/bildungsgaenge\">");
         html.append("<label>Bezeichnung<input name=\"bezeichnung\" required></label>");
         html.append("<label>Beschreibung<textarea name=\"beschreibung\"></textarea></label>");
@@ -106,7 +106,7 @@ public class BildungsgaengeHandler implements HttpHandler {
                     .append(bereich.getBezeichnung()).append("</option>");
         }
         html.append("</select></label>");
-        html.append("<button type=\"submit\">Anlegen</button></form>");
+        html.append("<button type=\"submit\">Anlegen</button></form></div>");
         return html.toString();
     }
 
