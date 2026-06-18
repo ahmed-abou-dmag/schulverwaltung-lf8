@@ -39,14 +39,14 @@ public class BildungsgaengeHandler implements HttpHandler {
     private void listenseite(HttpExchange austausch) throws SQLException, IOException {
         List<Bildungsgang> bildungsgaenge = bildungsgangregister.alleLaden();
         StringBuilder inhalt = new StringBuilder("<h1>Bildungsgänge</h1>");
-        inhalt.append("<table><tr><th>Bezeichnung</th><th>Beschreibung</th><th></th></tr>");
+        inhalt.append("<div class=\"card\"><table><tr><th>Bezeichnung</th><th>Beschreibung</th><th></th></tr>");
         for (Bildungsgang biga : bildungsgaenge) {
             inhalt.append("<tr><td>").append(biga.getBezeichnung()).append("</td><td>")
                     .append(Seitenlayout.leerFalls(biga.getBeschreibung())).append("</td><td>")
                     .append("<a class=\"detail\" href=\"/bildungsgaenge?id=").append(biga.getIdBiGa())
-                    .append("\">Details</a></td></tr>");
+                    .append("\">Details →</a></td></tr>");
         }
-        inhalt.append("</table>");
+        inhalt.append("</table></div>");
         inhalt.append(neuFormular(bereichsuebersicht.alleLaden()));
         Antwortschreiber.sende(austausch, Seitenlayout.rahmen("Bildungsgänge", inhalt.toString()));
     }

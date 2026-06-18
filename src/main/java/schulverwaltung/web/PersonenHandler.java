@@ -36,14 +36,14 @@ public class PersonenHandler implements HttpHandler {
 
     private void listenseite(HttpExchange austausch) throws SQLException, IOException {
         List<Person> personen = personenverwaltung.alleLaden();
-        StringBuilder inhalt = new StringBuilder("<h1>Personen</h1><table><tr><th>Name</th><th>Kürzel</th><th></th></tr>");
+        StringBuilder inhalt = new StringBuilder("<h1>Personen</h1><div class=\"card\"><table><tr><th>Name</th><th>Kürzel</th><th></th></tr>");
         for (Person person : personen) {
             inhalt.append("<tr><td>").append(person.getVollerName()).append("</td><td>")
                     .append(Seitenlayout.leerFalls(person.getKuerzel())).append("</td><td>")
                     .append("<a class=\"detail\" href=\"/personen?id=").append(person.getIdPerson())
-                    .append("\">Details</a></td></tr>");
+                    .append("\">Details →</a></td></tr>");
         }
-        inhalt.append("</table>");
+        inhalt.append("</table></div>");
         inhalt.append(neuFormular());
         Antwortschreiber.sende(austausch, Seitenlayout.rahmen("Personen", inhalt.toString()));
     }

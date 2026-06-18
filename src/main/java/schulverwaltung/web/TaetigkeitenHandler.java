@@ -39,16 +39,16 @@ public class TaetigkeitenHandler implements HttpHandler {
     private void listenseite(HttpExchange austausch) throws SQLException, IOException {
         List<AusserunterrichtlicheTaetigkeit> taetigkeiten = taetigkeitenKatalog.alleLaden();
         StringBuilder inhalt = new StringBuilder("<h1>Außerunterrichtliche Tätigkeiten</h1>");
-        inhalt.append("<table><tr><th>Bezeichnung</th><th>Art</th><th>Zeitraum</th><th></th></tr>");
+        inhalt.append("<div class=\"card\"><table><tr><th>Bezeichnung</th><th>Art</th><th>Zeitraum</th><th></th></tr>");
         for (AusserunterrichtlicheTaetigkeit taetigkeit : taetigkeiten) {
             inhalt.append("<tr><td>").append(taetigkeit.getBezeichnung()).append("</td><td>")
                     .append(Seitenlayout.leerFalls(taetigkeit.getProjektOderWiederkehrend())).append("</td><td>")
-                    .append(Seitenlayout.leerFalls(taetigkeit.getStartdatum())).append(" - ")
+                    .append(Seitenlayout.leerFalls(taetigkeit.getStartdatum())).append(" – ")
                     .append(taetigkeit.istAbgeschlossen() ? taetigkeit.getEnddatum() : "läuft noch")
                     .append("</td><td><a class=\"detail\" href=\"/taetigkeiten?id=")
-                    .append(taetigkeit.getIdAt()).append("\">Details</a></td></tr>");
+                    .append(taetigkeit.getIdAt()).append("\">Details →</a></td></tr>");
         }
-        inhalt.append("</table>");
+        inhalt.append("</table></div>");
         inhalt.append(neuFormular(taetigkeitstypVerwaltung.alleLaden()));
         Antwortschreiber.sende(austausch, Seitenlayout.rahmen("Tätigkeiten", inhalt.toString()));
     }
