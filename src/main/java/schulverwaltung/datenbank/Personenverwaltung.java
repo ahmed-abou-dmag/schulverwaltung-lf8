@@ -12,11 +12,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Kapselt alle Datenbankzugriffe rund um die Person, inklusive der
- * Abfragen aus Punkt 1 der Anforderungsliste (welche Bereiche/BiGa
- * leitet sie, an welchen aT ist sie in welcher Rolle beteiligt).
- */
 public class Personenverwaltung {
 
     public List<Person> alleLaden() throws SQLException {

@@ -5,9 +5,13 @@ import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 
-/**
- * Startpunkt der Anwendung. Baut den eingebauten HttpServer auf und
- * verteilt die Pfade an die jeweiligen Handler.
+/*
+ * LF8 Schulprojekt – Schulverwaltung
+ *
+ * Ahmed Abou Dmag   – Java-Implementierung & Projektstruktur
+ * Irsen Mehmeti     – SQL-Datenbankschema & Datenbankzugriff
+ * Benjamin Tutic     – Objektreferenzierung & Design
+ * Marc              – Kanban, Design & GitHub
  */
 public class SchulverwaltungServer {
 
@@ -23,6 +27,6 @@ public class SchulverwaltungServer {
         server.createContext("/taetigkeiten", new TaetigkeitenHandler());
 
         server.start();
-        System.out.println("Server läuft, abrufbar unter http://localhost:" + PORT);
+        System.out.println("Server läuft auf http://localhost:" + PORT);
     }
 }
