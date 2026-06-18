@@ -1,0 +1,17 @@
+# Maven Build-Ausgabe
+target/
+
+# IDE-Dateien
+.idea/
+*.iml
+.vscode/
+*.classpath
+*.project
+.settings/
+
+# Datenbank (jeder legt seine eigene an)
+schulverwaltung.db
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
